@@ -1,0 +1,35 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| Initialize the nozzle passages at the stagnation state                      |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      setFieldsDict;
+}
+
+defaultFieldValues
+(
+    volScalarFieldValue p 101325
+    volScalarFieldValue T 300
+    volVectorFieldValue U (0 0 0)
+    volScalarFieldValue k 1e-6
+    volScalarFieldValue omega 1
+);
+
+regions
+(
+    boxToCell
+    {
+        box (-0.015 -0.056 -0.016) (-0.000001 0.056 0.016);
+        fieldValues
+        (
+            volScalarFieldValue p 371967.18
+            volScalarFieldValue T 300
+            volVectorFieldValue U (0 0 0)
+            volScalarFieldValue k 701.7
+            volScalarFieldValue omega 34500
+        );
+    }
+);

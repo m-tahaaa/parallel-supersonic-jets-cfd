@@ -1,5 +1,5 @@
 case_id,stage,number_of_nozzles,exit_mach,exit_diameter_mm,spacing_over_D,working_fluid,ambient_pressure_Pa_abs,stagnation_temperature_K,mesh_level,status,notes
 single-baseline,verification,1,1.5,20,,air,101325,300,pilot,planned,"Verify the nozzle setup before the twin-jet campaign"
-twin-S2,parametric,2,1.5,20,2,air,101325,300,medium,planned,"Centre-to-centre spacing; use the verified baseline"
-twin-S3,parametric,2,1.5,20,3,air,101325,300,medium,planned,"Centre-to-centre spacing; use the verified baseline"
-twin-S4,parametric,2,1.5,20,4,air,101325,300,medium,planned,"Centre-to-centre spacing; use the verified baseline"
+twin-S2,parametric,2,1.5,20,2,air,101325,300,coarse-pilot,pilot-complete,"Centre-to-centre spacing; short startup pilot only, not report-quality"
+twin-S3,parametric,2,1.5,20,3,air,101325,300,coarse-pilot,planned,"Centre-to-centre spacing; short startup pilot only, not report-quality"
+twin-S4,parametric,2,1.5,20,4,air,101325,300,coarse-pilot,planned,"Centre-to-centre spacing; short startup pilot only, not report-quality"

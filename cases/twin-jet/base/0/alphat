@@ -1,0 +1,37 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| Turbulent thermal diffusivity [kg/(m s)]                                   |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      alphat;
+}
+
+dimensions      [1 -1 -1 0 0 0 0];
+internalField   uniform 0;
+
+boundaryField
+{
+    stagnationInlet
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    ambientInlet
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    farfield
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    nozzleWall
+    {
+        type            compressible::alphatWallFunction;
+        value           uniform 0;
+    }
+}

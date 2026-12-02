@@ -1,0 +1,25 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| Convert the Gmsh nozzle surface patch into a wall patch                    |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      createPatchDict;
+}
+
+pointSync false;
+
+patches
+(
+    {
+        name nozzleWall;
+        patchInfo
+        {
+            type wall;
+        }
+        constructFrom patches;
+        patches (nozzleWalls);
+    }
+);

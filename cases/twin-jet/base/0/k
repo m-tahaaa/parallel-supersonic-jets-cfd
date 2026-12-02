@@ -1,0 +1,38 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| Turbulent kinetic energy [m^2/s^2]                                        |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      k;
+}
+
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform 1e-6;
+
+boundaryField
+{
+    stagnationInlet
+    {
+        type            fixedValue;
+        value           uniform 701.7;
+    }
+    ambientInlet
+    {
+        type            fixedValue;
+        value           uniform 1e-8;
+    }
+    farfield
+    {
+        type            inletOutlet;
+        inletValue      uniform 1e-8;
+        value           uniform 1e-8;
+    }
+    nozzleWall
+    {
+        type            kqRWallFunction;
+        value           uniform 1e-6;
+    }
+}

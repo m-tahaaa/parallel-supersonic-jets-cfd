@@ -24,6 +24,7 @@ These are working assumptions derived from the supplied project brief, not presc
 - Stagnation temperature T0 = 300 K and ambient static pressure p_inf = 101325 Pa absolute.
 - If the nozzle is ideally expanded to ambient pressure, isentropic relations imply p0/p_inf about 3.67, or p0 about 372 kPa absolute. The calculator reports the relation used.
 - S/D = 2, 3, and 4, measured between nozzle centre axes.
+- The starter geometry uses a 30-degree converging half-angle, 15-degree diverging half-angle, 15 mm inlet radius, and 2 mm throat land. These contour details were not specified in the brief and are provisional choices.
 
 Review these assumptions with the supervisor. Specify whether the experiment is ideally expanded, underexpanded, or overexpanded before fixing the pressure ratio. Report all pressures as absolute or gauge consistently.
 
@@ -67,7 +68,7 @@ Create consistent center-plane and cross-plane plots. Extract axial profiles on 
 
 ## Numerical model decisions to record
 
-The brief suggests `rhoCentralFoam` because it is a transient compressible shock-capturing solver. Confirm that the solver exists in your installed OpenFOAM distribution and follow that distribution's field names, thermophysical setup, and tutorial conventions. Record the exact distribution/version and solver command. Select and justify the turbulence treatment and wall resolution; do not copy dictionary settings across OpenFOAM versions without checking them. State whether reported values are instantaneous, time-averaged, or RMS.
+The starter case targets OpenFOAM v1912 `rhoCentralFoam` because it is a transient compressible shock-capturing solver. Confirm that the solver exists in your installed distribution and follow that distribution's field names, thermophysical setup, and tutorial conventions. The initial turbulence model is k-omega SST with an assumed 5% inlet turbulence intensity; justify the model and wall resolution. Do not copy dictionary settings across OpenFOAM versions without checking them. State whether reported values are instantaneous, time-averaged, or RMS.
 
 ## Compute plan for a normal laptop
 

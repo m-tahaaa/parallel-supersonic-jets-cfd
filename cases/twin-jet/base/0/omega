@@ -1,0 +1,38 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| Specific dissipation rate [1/s]                                            |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      omega;
+}
+
+dimensions      [0 0 -1 0 0 0 0];
+internalField   uniform 1;
+
+boundaryField
+{
+    stagnationInlet
+    {
+        type            fixedValue;
+        value           uniform 34500;
+    }
+    ambientInlet
+    {
+        type            fixedValue;
+        value           uniform 1;
+    }
+    farfield
+    {
+        type            inletOutlet;
+        inletValue      uniform 1;
+        value           uniform 1;
+    }
+    nozzleWall
+    {
+        type            omegaWallFunction;
+        value           uniform 1;
+    }
+}

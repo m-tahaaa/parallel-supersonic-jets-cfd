@@ -1,0 +1,40 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| Static temperature [K]                                                     |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+dimensions      [0 0 0 1 0 0 0];
+internalField   uniform 300;
+
+boundaryField
+{
+    stagnationInlet
+    {
+        type            totalTemperature;
+        T0              uniform 300;
+        gamma           1.4;
+        value           uniform 300;
+    }
+    ambientInlet
+    {
+        type            inletOutlet;
+        inletValue      uniform 300;
+        value           uniform 300;
+    }
+    farfield
+    {
+        type            inletOutlet;
+        inletValue      uniform 300;
+        value           uniform 300;
+    }
+    nozzleWall
+    {
+        type            zeroGradient;
+    }
+}

@@ -1,0 +1,56 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -ne 1 ]; then
+    echo "Usage: $0 {2|3|4}" >&2
+    exit 2
+fi
+
+spacing_ratio=$1
+case "$spacing_ratio" in
+    2|3|4) ;;
+    *)
+        echo "Spacing ratio must be 2, 3, or 4." >&2
+        exit 2
+        ;;
+esac
+
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+run_dir="$script_dir/run-S$spacing_ratio"
+
+if [ -e "$run_dir" ]; then
+    echo "Run directory already exists: $run_dir" >&2
+    echo "Move it aside or remove it explicitly before rerunning." >&2
+    exit 1
+fi
+
+for tool in gmsh gmshToFoam createPatch setFields checkMesh foamDictionary rhoCentralFoam foamToVTK; do
+    if ! command -v "$tool" >/dev/null 2>&1; then
+        echo "Required tool is not available in PATH: $tool" >&2
+        exit 1
+    fi
+done
+
+cp -R "$script_dir/base" "$run_dir"
+foamDictionary -entry spacingRatio -set "$spacing_ratio" \
+    "$run_dir/system/caseConstants" >/dev/null
+spacing=$(awk -v ratio="$spacing_ratio" 'BEGIN { printf "%.6f", ratio*0.020 }')
+half_spacing=$(awk -v value="$spacing" 'BEGIN { printf "%.6f", value/2 }')
+foamDictionary -entry spacing -set "$spacing" \
+    "$run_dir/system/caseConstants" >/dev/null
+foamDictionary -entry yJet1 -set "-$half_spacing" \
+    "$run_dir/system/caseConstants" >/dev/null
+foamDictionary -entry yJet2 -set "$half_spacing" \
+    "$run_dir/system/caseConstants" >/dev/null
+gmsh -3 -setnumber spacingRatio "$spacing_ratio" -format msh2 \
+    "$script_dir/geometry/twinJet.geo" \
+    -o "$run_dir/constant/twinJet.msh"
+gmshToFoam -case "$run_dir" "$run_dir/constant/twinJet.msh" \
+    > "$run_dir/log.gmshToFoam" 2>&1
+createPatch -case "$run_dir" -overwrite \
+    > "$run_dir/log.createPatch" 2>&1
+setFields -case "$run_dir" > "$run_dir/log.setFields" 2>&1
+checkMesh -case "$run_dir" -allTopology -allGeometry \
+    > "$run_dir/log.checkMesh" 2>&1
+rhoCentralFoam -case "$run_dir" > "$run_dir/log.rhoCentralFoam" 2>&1
+foamToVTK -case "$run_dir" -latestTime -ascii > "$run_dir/log.foamToVTK" 2>&1

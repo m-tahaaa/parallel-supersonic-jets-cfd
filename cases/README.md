@@ -1,19 +1,5 @@
 # OpenFOAM cases
 
-The CFD case dictionaries and meshes are intentionally not fabricated yet: OpenFOAM syntax and thermophysical setup differ across distributions, and the CAD boundary-patch layout has not been supplied. Add cases here after recording the installed OpenFOAM distribution/version and finalizing the geometry and boundary conditions.
+- [`twin-jet/`](twin-jet/README.md) contains the v1912 3D conical-nozzle pilot, Gmsh geometry, solver dictionaries, and an `Allrun` script for S/D = 2, 3, and 4.
 
-## Recommended case sequence
-
-1. `single-nozzle/` — baseline nozzle case, mesh inputs, solver dictionaries, and a case-specific README.
-2. `twin-S2/`, `twin-S3/`, `twin-S4/` — spacing variants derived from the verified baseline; clearly identify the one parameter changed.
-
-## Before first solve
-
-- Record the exact OpenFOAM distribution and version; confirm `rhoCentralFoam` availability and use its matching tutorial/documentation.
-- Confirm the nozzle is designed for the selected pressure ratio; document stagnation and ambient pressure as absolute values.
-- Verify patch names in the mesh match all field and boundary-condition files.
-- Check thermophysical properties, units, initial conditions, numerical schemes, turbulence model, and solver settings against the installed version.
-- Run mesh checks and a short pilot; inspect Courant number, residuals, mass balance, and fields before production.
-- Keep generated meshes and large time directories out of Git unless there is a specific reason to version them. Preserve compact inputs and a reproducible mesh-generation procedure.
-
-Do not label a case validated until its mesh sensitivity and comparison with appropriate reference evidence are documented.
+Generated meshes and solver time directories are excluded from Git. Run one spacing at a time and inspect the mesh and solver logs. The supplied case is a setup pilot, not a validated result; perform mesh-sensitivity and reference-validation studies before using its fields in the final report.
