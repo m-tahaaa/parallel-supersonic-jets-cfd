@@ -22,7 +22,9 @@ The values below are a **provisional baseline**, not measurements or validated s
 | Solver to investigate | `rhoCentralFoam` (confirm availability and syntax for your OpenFOAM distribution) |
 | Main model | 3D compressible, transient; begin with a single-nozzle validation case |
 
-For an ideally expanded, isentropic nozzle at Mach 1.5, the calculator in `scripts/ideal_nozzle.py` estimates the stagnation-to-static pressure ratio and exit-to-throat area ratio. This is a preliminary design estimate only; it does not replace a nozzle design, solver verification, or experimental validation.
+For an ideally expanded, isentropic nozzle at Mach 1.5, `scripts/ideal_nozzle.py` calculates the exit state, throat estimate, Reynolds number, mass flow, and momentum thrust. The baseline predicts an exit velocity of 432.49 m/s, mass flow of 0.23185 kg/s per jet, and ideal stagnation pressure of 371.97 kPa absolute. The spacing matrix is saved in [`results/ideal-baseline-spacing.csv`](results/ideal-baseline-spacing.csv), and the equations and limitations are documented in [`docs/calculations.md`](docs/calculations.md).
+
+**These are analytical design calculations, not CFD flow-field results.** They assume a calorically perfect gas and an isentropic, ideally expanded nozzle; they do not predict shock-cell patterns, turbulent mixing, or jet merging.
 
 ## Work plan
 
@@ -45,13 +47,15 @@ See [`docs/project-plan.md`](docs/project-plan.md), [`docs/run-matrix.csv`](docs
 ## Repository contents
 
 - `docs/project-plan.md` — scope, staged methodology, and completion checks.
+- `docs/calculations.md` — equations, calculated baseline, and assumptions.
 - `docs/run-matrix.csv` — planned baseline and spacing cases.
 - `docs/run-log-template.csv` — reproducibility record for each run.
 - `cases/README.md` — case-generation and versioning checklist.
+- `results/ideal-baseline-spacing.csv` — calculated inputs and bulk quantities for S/D = 2, 3, and 4.
 - `scripts/ideal_nozzle.py` — standard-library calculator for ideal isentropic nozzle estimates.
 - `tests/test_ideal_nozzle.py` — focused tests for the calculator.
 
-No CFD result is claimed by this repository. OpenFOAM case dictionaries and meshes should be added only after the installed OpenFOAM distribution, geometry, and boundary-patch layout are confirmed.
+No CFD flow-field result is claimed by this repository yet. OpenFOAM case dictionaries and meshes should be added only after the exact geometry and boundary-patch layout are fixed and a mesh is verified.
 
 ## Calculator and tests
 
@@ -59,6 +63,7 @@ Requires Python 3. Run:
 
 ```sh
 python3 scripts/ideal_nozzle.py --mach 1.5 --exit-diameter-mm 20
+python3 scripts/ideal_nozzle.py --csv results/ideal-baseline-spacing.csv
 python3 -m unittest discover -s tests
 ```
 

@@ -3,6 +3,7 @@ import unittest
 
 from scripts.ideal_nozzle import (
     area_ratio,
+    calculate_operating_point,
     stagnation_to_static_pressure_ratio,
     stagnation_to_static_temperature_ratio,
 )
@@ -28,6 +29,20 @@ class IdealNozzleTests(unittest.TestCase):
     def test_rejects_non_finite_inputs(self):
         with self.assertRaises(ValueError):
             area_ratio(math.inf)
+
+    def test_baseline_operating_point(self):
+        result = calculate_operating_point()
+        self.assertAlmostEqual(result["stagnation_pressure_pa"], 371967.2, delta=1.0)
+        self.assertAlmostEqual(result["exit_temperature_k"], 206.8966, places=3)
+        self.assertAlmostEqual(result["exit_velocity_m_s"], 432.49, delta=0.02)
+        self.assertAlmostEqual(result["mass_flow_per_jet_kg_s"], 0.232, delta=0.002)
+        self.assertGreater(result["reynolds_number_exit_diameter"], 1.0e6)
+
+    def test_rejects_non_physical_operating_conditions(self):
+        with self.assertRaises(ValueError):
+            calculate_operating_point(exit_diameter_m=0.0)
+        with self.assertRaises(ValueError):
+            calculate_operating_point(ambient_pressure_pa=-1.0)
 
 
 if __name__ == "__main__":
