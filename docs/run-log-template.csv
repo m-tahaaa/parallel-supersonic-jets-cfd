@@ -1,0 +1,1 @@
+case_id,date,operator,OpenFOAM_distribution,OpenFOAM_version,solver,geometry_revision,mesh_revision,mesh_cells,mesh_quality_summary,turbulence_model,schemes_revision,start_time,end_time,delta_t_or_Courant,hardware,wall_time,mass_flow_imbalance_percent,convergence_or_statistical_check,validation_reference,output_files,notes
