@@ -1,0 +1,572 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,longtable}
+\usepackage{siunitx}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{ragged2e}
+\usepackage{natbib}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{array}
+
+\providecommand*{\theHpage}{\arabic{page}}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue,
+  pdftitle={Flow Dynamics and Jet-Jet Interaction in Parallel Supersonic Jets},
+  pdfauthor={Nir Nawaz Parvez}
+}
+\sisetup{per-mode=symbol,detect-all}
+\setstretch{1.5}
+\setlength{\parindent}{0.2in}
+\setlength{\parskip}{0pt}
+\justifying
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}
+  {\MakeUppercase{\chaptername}\ \thechapter}{8pt}{\Large\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-20pt}{24pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{15pt}
+\captionsetup{font=small,labelfont=bf}
+
+\newcommand{\studentname}{Nir Nawaz Parvez}
+\newcommand{\rollnumber}{23ME8025}
+\newcommand{\guidename}{Prof. Saif Akram}
+\newcommand{\projecttitle}{Flow Dynamics and Jet-Jet Interaction in Parallel Supersonic Jets}
+\newcommand{\degree}{Bachelor of Technology}
+\newcommand{\department}{Department of Mechanical Engineering}
+\newcommand{\institute}{National Institute of Technology Durgapur}
+\newcommand{\resultfigure}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \IfFileExists{figures/#1}{%
+      \includegraphics[width=0.88\textwidth,height=0.48\textheight,keepaspectratio]{figures/#1}%
+    }{%
+      \fbox{\parbox[c][0.20\textheight][c]{0.82\textwidth}{\centering
+        \textbf{Figure pending}\\[4pt]
+        Add the verified result image as \texttt{report/figures/#1}.\\
+        Do not use the coarse pilot field as a validated result.}}%
+    }%
+    \caption{#2}
+    \label{#3}
+  \end{figure}
+}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{0.35in}
+  {\Large\bfseries \projecttitle\par}
+  \vspace{0.55in}
+  {\large A thesis submitted in partial fulfilment of the requirements\\
+  for the award of the degree of\par}
+  \vspace{0.2in}
+  {\Large\bfseries \degree\par}
+  \vspace{0.12in}
+  {\large in\par}
+  {\Large\bfseries Mechanical Engineering\par}
+  \vspace{0.55in}
+  {\large Submitted by\par}
+  \vspace{0.12in}
+  {\Large\bfseries \studentname\par}
+  {\large Roll No.: \rollnumber\par}
+  \vspace{0.35in}
+  {\large Under the guidance of\par}
+  {\Large\bfseries \guidename\par}
+  \vfill
+  {\large\bfseries \department\par}
+  {\large\bfseries \institute\par}
+  \vspace{0.2in}
+  {\large Academic Session: \underline{\hspace{1.6in}}\par}
+  \vspace*{0.25in}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\renewcommand*{\theHpage}{roman.\roman{page}}
+\setcounter{page}{2}
+
+\chapter*{Approval}
+\addcontentsline{toc}{chapter}{Approval}
+\noindent This thesis entitled \textit{\projecttitle}, submitted by
+\textbf{\studentname} (Roll No. \textbf{\rollnumber}), is presented for
+consideration toward the award of the degree of \degree\ in Mechanical
+Engineering at \institute. The thesis is subject to evaluation and approval
+by the competent academic authorities of the Institute.
+
+\vspace{1.3in}
+\noindent\begin{tabularx}{\textwidth}{X X}
+\centering\rule{2.3in}{0.4pt}\\
+\centering\guidename\\
+\centering Project Guide
+&
+\centering\rule{2.3in}{0.4pt}\\
+\centering External Examiner\\
+\centering Name and signature
+\end{tabularx}
+
+\vspace{0.7in}
+\noindent Date: \underline{\hspace{1.5in}}\hfill Place: Durgapur
+
+\chapter*{Certificate}
+\addcontentsline{toc}{chapter}{Certificate}
+\noindent This is to certify that the work presented in this thesis,
+\textit{\projecttitle}, has been prepared by \textbf{\studentname}
+(Roll No. \textbf{\rollnumber}) under my guidance in partial fulfilment of
+the requirements for the award of the degree of \degree\ in Mechanical
+Engineering at \institute. The final wording and certification must be
+reviewed and approved by the project guide and the Institute before
+submission.
+
+\vspace{1.2in}
+\noindent\begin{tabularx}{\textwidth}{X X}
+\centering\rule{2.5in}{0.4pt}\\
+\centering\guidename\\
+\centering Project Guide
+&
+\centering\rule{2.5in}{0.4pt}\\
+\centering Head of Department\\
+\centering Mechanical Engineering
+\end{tabularx}
+
+\vspace{0.6in}
+\noindent Date: \underline{\hspace{1.5in}}\hfill Place: Durgapur
+
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+I express my sincere gratitude to my project guide, \guidename, for guidance
+and feedback during the development of this project. I also acknowledge the
+Department of Mechanical Engineering, \institute, for the academic
+environment and facilities that support this work. This acknowledgement is
+a draft and should be revised to reflect the actual contributions and
+support received.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+This project examines the proposed effect of centre-to-centre spacing on the
+near-field development of two parallel circular supersonic jets. A
+reproducible baseline was defined for air with design exit Mach number 1.5,
+exit diameter \SI{20}{\milli\metre}, stagnation temperature \SI{300}{K},
+and ambient pressure \SI{101.325}{\kilo\pascal}. Ideal, isentropic
+calculations estimate a stagnation pressure of \SI{371.967}{\kilo\pascal},
+exit temperature of \SI{206.897}{K}, exit speed of \SI{432.487}{\metre\per\second},
+and mass flow of \SI{0.231848}{\kilogram\per\second} per jet. The proposed
+spacing cases are \(S/D=2,3,4\), corresponding to centre distances of
+\SI{40}{\milli\metre}, \SI{60}{\milli\metre}, and \SI{80}{\milli\metre}.
+
+A three-dimensional transient RANS starter case using
+\texttt{rhoCentralFoam} and the \(k\)-\(\omega\) SST model was executed for
+the \(S/D=2\) configuration as a solver-startup pilot. That pilot reached
+\SI{0.2}{\milli\second}, but its mesh failed quality checks and its duration
+is insufficient for developed-flow statistics. It is therefore not used to
+claim validated shock, pressure, velocity, turbulence, or jet-merging
+findings. The report records the analytical design point and the pilot's
+limitations, and specifies the mesh verification, single-jet validation,
+and spacing-study work still required before the requested flow-field
+comparisons can be reported.
+
+\vspace{0.15in}
+\noindent\textbf{Keywords:} twin supersonic jets, compressible flow, nozzle
+spacing, OpenFOAM, shock-cell structure, RANS
+
+\tableofcontents
+\listoftables
+\listoffigures
+
+\chapter*{Abbreviations}
+\addcontentsline{toc}{chapter}{Abbreviations}
+\begin{description}
+\item[CFD] Computational fluid dynamics
+\item[CD] Converging-diverging
+\item[RANS] Reynolds-averaged Navier--Stokes
+\item[SST] Shear-stress transport
+\item[PIV] Particle image velocimetry
+\end{description}
+
+\chapter*{Nomenclature}
+\addcontentsline{toc}{chapter}{Nomenclature}
+\begin{longtable}{>{\centering\arraybackslash}p{0.18\textwidth} p{0.72\textwidth}}
+\(A\) & Area\\
+\(a\) & Speed of sound\\
+\(D\) & Nozzle exit diameter\\
+\(F\) & Thrust\\
+\(k\) & Turbulent kinetic energy per unit mass\\
+\(M\) & Mach number\\
+\(\dot{m}\) & Mass flow rate\\
+\(p\) & Static pressure\\
+\(p_0\) & Stagnation pressure\\
+\(R\) & Specific gas constant\\
+\(Re_D\) & Reynolds number based on exit diameter\\
+\(S\) & Centre-to-centre nozzle spacing\\
+\(T\) & Static temperature\\
+\(T_0\) & Stagnation temperature\\
+\(U\) & Velocity magnitude or axial velocity, as specified\\
+\(\gamma\) & Ratio of specific heats\\
+\(\rho\) & Density\\
+\(\omega\) & Specific turbulence-dissipation rate\\
+\(\mu\) & Dynamic viscosity\\
+\end{longtable}
+
+\clearpage
+\pagenumbering{arabic}
+\renewcommand*{\theHpage}{arabic.\arabic{page}}
+
+\chapter{Introduction}
+\section{Background}
+Supersonic jets contain compressibility effects that are weak or absent in
+low-speed flows. When the nozzle exit pressure differs from the ambient
+pressure, expansion and compression waves form downstream of the exit and
+can create a repeating shock-cell pattern. In a twin-jet arrangement, the
+shear layers and pressure fields of the two jets can interact. Their
+development depends on operating conditions, nozzle geometry, turbulence,
+and the distance between the nozzle axes.
+
+This study is framed as a numerical investigation of two parallel,
+circular converging-diverging (CD) nozzles. The intended comparison varies
+the centre-to-centre spacing while keeping the other operating and
+numerical parameters fixed. The proposed outputs are Mach number, static
+pressure, velocity, turbulent kinetic energy, and a defined measure of
+near-field jet interaction.
+
+\section{Problem statement}
+The project asks: \textit{How does the centre-to-centre spacing of two
+parallel supersonic round jets influence near-field shock structures,
+pressure and velocity distributions, and jet interaction?} The initial
+cases use \(S/D=2,3,4\), where \(D\) is the nozzle exit diameter. The
+available CFD pilot is not mesh-verified or validated; therefore, this
+report distinguishes proposed analyses and idealized calculations from
+completed, defensible CFD findings.
+
+\section{Aim and objectives}
+The aim is to establish a reproducible CFD workflow for investigating the
+near-field interaction of parallel supersonic jets. The objectives are:
+\begin{enumerate}
+  \item define and check a consistent ideal-gas operating point for the
+        selected nozzle exit Mach number;
+  \item prepare a three-dimensional compressible-flow setup for two
+        circular CD nozzles;
+  \item verify mesh quality and perform mesh-sensitivity assessment before
+        drawing quantitative conclusions;
+  \item validate a single-nozzle baseline against comparable published
+        evidence; and
+  \item compare the \(S/D=2,3,4\) cases using consistent contours, profiles,
+        and a pre-defined interaction metric.
+\end{enumerate}
+
+\section{Scope and limitations}
+The working design uses air with \(\gamma=1.4\), \(R=\SI{287}{\joule\per\kilogram\per\kelvin}\),
+design exit Mach number 1.5, exit diameter \SI{20}{\milli\metre}, stagnation
+temperature \SI{300}{K}, and ambient pressure \SI{101325}{Pa} absolute.
+Ideal expansion is assumed for preliminary nozzle calculations. These
+inputs and the starter nozzle contour are assumptions rather than
+experimental conditions.
+
+The completed \(S/D=2\) pilot used a low-resolution mesh that fails a
+reported mesh determinant/underdetermined-cell check and ran only to
+\SI{0.2}{\milli\second}. No mesh-independence study, comparison with
+published reference data, or matching \(S/D=3\) and \(S/D=4\) CFD result is
+available in the project record. Accordingly, no contour is presented here
+as a validated finding.
+
+\section{Organization of the thesis}
+Chapter 2 reviews the two supplied twin-jet studies. Chapter 3 documents
+the preliminary analytical model and CFD methodology. Chapter 4 presents
+the design calculations and candidly records the pilot status. Chapter 5
+summarizes what can be concluded and sets out the work required for a
+defensible final comparison.
+
+\chapter{Literature Review}
+\section{Experimental work on vortex-generator control}
+\citet{khan2020} experimentally studied supersonic twin jets issuing from
+closely spaced CD nozzles at a nominal exit Mach number of 1.6. Vortex
+generator tabs were arranged in vertical and horizontal orientations to
+alter mixing. The authors reported increased spreading and faster decay,
+with reported supersonic-core-length reductions of approximately
+58.5--85\%; the effect depended on tab orientation. This work demonstrates
+that measured jet development responds to geometry and flow-control
+details, so nozzle spacing should not be interpreted independently of
+nozzle and exit conditions. The present baseline does not include vortex
+generators and uses a different nominal Mach number.
+
+\section{Near-field mixing in parallel round jets}
+\citet{xie2016} combined numerical and experimental methods to investigate
+near-field mixing in parallel dual round jets. Their study used
+Reynolds-averaged Navier--Stokes modelling with an RNG \(k\)-\(\epsilon\)
+turbulence model and particle image velocimetry (PIV). It examined nozzle
+spacing from \(2D\) to \(20D\) and pressure ratios of 3.4, 6.8, and 8.1.
+The paper reports that spacing and pressure ratio affect the interaction
+and the locations where the two jets merge or combine. Its use of both
+numerical and experimental evidence is relevant to the validation plan
+here. Its operating conditions and turbulence model must not be assumed to
+match the present proposed case.
+
+\section{Research gap and relevance}
+The supplied studies establish that twin-jet development depends on
+spacing and operating conditions, and that flow-control devices can
+substantially alter jet mixing. The present project narrows the proposed
+comparison to three spacings, \(S/D=2,3,4\), for the same nominal round
+nozzle and idealized operating point. To make that comparison academically
+useful, all cases must share consistent boundary conditions, mesh
+resolution strategy, sampling interval, and post-processing definitions.
+Published contours alone are not sufficient validation: quantitative
+profiles or other compatible measures should be compared at matched
+conditions.
+
+\section{Summary}
+The literature motivates a controlled spacing study but also cautions
+against generalizing across different pressure ratios, nozzle shapes,
+Mach numbers, and turbulence-control methods. A single-nozzle verification
+and a clearly documented validation comparison are prerequisites for
+interpreting the twin-jet spacing cases.
+
+\chapter{Methodology}
+\section{Study configuration}
+Two identical circular CD nozzles are positioned parallel to the
+\(x\)-axis. The nozzle axes are separated in the transverse \(y\)-direction
+by \(S\), with \(S/D=2,3,4\) and \(D=\SI{20}{\milli\metre}\). This gives
+axis separations of \SI{40}{\milli\metre}, \SI{60}{\milli\metre}, and
+\SI{80}{\milli\metre}, respectively. The starter external domain extends
+\(20D\) downstream, \(\pm5D\) laterally, and \(\pm4D\) vertically. These
+domain extents are initial modelling choices and require domain-size
+sensitivity checks.
+
+The starter nozzle has a \SI{15}{\degree} diverging half-angle,
+\SI{30}{\degree} converging half-angle, \SI{15}{\milli\metre} inlet radius,
+and \SI{2}{\milli\metre} throat land. Only the exit diameter and nominal
+exit Mach number came from the initial project brief; these additional
+contour dimensions are provisional assumptions.
+
+\section{Ideal-gas design calculation}
+The calculator in \texttt{scripts/ideal\_nozzle.py} assumes a calorically
+perfect gas and isentropic flow. The relevant relations are
+\begin{align}
+  \frac{T_0}{T_e} &= 1+\frac{\gamma-1}{2}M_e^2,\\
+  \frac{p_0}{p_e} &=
+  \left(1+\frac{\gamma-1}{2}M_e^2\right)^{\gamma/(\gamma-1)},\\
+  \frac{A_e}{A_t} &=
+  \frac{1}{M_e}
+  \left[
+    \frac{2}{\gamma+1}
+    \left(1+\frac{\gamma-1}{2}M_e^2\right)
+  \right]^{\frac{\gamma+1}{2(\gamma-1)}},\\
+  \rho_e &= \frac{p_e}{R T_e}, \qquad
+  a_e=\sqrt{\gamma R T_e}, \qquad U_e=M_e a_e,\\
+  \dot{m} &= \rho_e U_e A_e,\qquad
+  Re_D=\frac{\rho_e U_e D}{\mu_e},\\
+  F &= \dot{m}U_e+(p_e-p_\infty)A_e .
+\end{align}
+For the ideally expanded baseline, \(p_e=p_\infty\), making the pressure
+thrust term zero. Exit viscosity is estimated using Sutherland's law. The
+throat diameter is inferred from area ratio and exit diameter; it does not
+define the detailed nozzle contour.
+
+\section{Computational model}
+The starter case targets OpenFOAM v1912 and the transient compressible
+shock-capturing solver \texttt{rhoCentralFoam}. It uses ideal-gas air with
+Sutherland viscosity and transient RANS with the \(k\)-\(\omega\) SST
+model. The inlet turbulence estimate assumes 5\% intensity and a length
+scale of \(0.07D\). The boundary setup uses total pressure and total
+temperature at the inlet, ambient pressure at external/far-field
+boundaries, and no-slip adiabatic nozzle walls. Solver and boundary
+dictionary compatibility must be confirmed against the installed
+OpenFOAM distribution before reproducing the case.
+
+\section{Mesh, verification, and validation plan}
+The current Gmsh pilot mesh contains 171,569 tetrahedral cells. Its
+\texttt{checkMesh} record reports 310 underdetermined cells and a failed
+cell-determinant check. It is not acceptable as a production mesh. The
+mesh must be regenerated/refined until the selected solver's quality
+checks pass; refinement is needed near the throat, nozzle walls, lip,
+shear layers, and expected shock region.
+
+The planned verification sequence is:
+\begin{enumerate}
+  \item test solver startup and conservation on a single-nozzle case;
+  \item inspect residuals, mass-flow balance, Courant number, and
+        time-step history;
+  \item compare at least three systematically refined meshes using
+        pre-selected quantities, such as a centerline Mach or pressure
+        profile;
+  \item compare a measurable single-jet quantity with a published result
+        at sufficiently similar operating conditions; and
+  \item only then run the twin cases at all three spacings with the same
+        physical domain, mesh policy, numerical schemes, and sampling
+        strategy.
+\end{enumerate}
+Any differences in cell count or local resolution among spacing cases
+must be recorded. Mesh and domain sensitivity should be assessed before
+quantitative conclusions are made.
+
+\section{Post-processing plan}
+For each verified case, export Mach number, static pressure, velocity
+magnitude or axial velocity, and turbulent kinetic energy. Plot a common
+center plane through both jet axes, and extract axial profiles along each
+jet centerline and through the inter-jet region. Use the same contour
+limits and coordinates across all spacings. A merging location should be
+reported only after defining a numerical criterion in advance, for
+example a threshold based on the overlap of time-averaged velocity
+profiles. The existing project has not yet defined or measured such a
+criterion.
+
+\chapter{Results and Discussion}
+\section{Analytical baseline}
+Table~\ref{tab:baseline} reports the calculated design quantities. These
+are analytical estimates, not CFD outputs or experimental measurements.
+
+\begin{table}[htbp]
+\centering
+\caption{Ideal, isentropic baseline estimates for one nozzle}
+\label{tab:baseline}
+\begin{tabular}{ll}
+\toprule
+Quantity & Value\\
+\midrule
+Design exit Mach number, \(M_e\) & 1.5\\
+Exit diameter, \(D\) & \SI{20}{\milli\metre}\\
+Stagnation temperature, \(T_0\) & \SI{300}{K}\\
+Stagnation pressure, \(p_0\) & \SI{371.967}{\kilo\pascal} absolute\\
+Exit temperature, \(T_e\) & \SI{206.897}{K}\\
+Exit density, \(\rho_e\) & \SI{1.70640}{\kilogram\per\metre\cubed}\\
+Exit velocity, \(U_e\) & \SI{432.487}{\metre\per\second}\\
+Exit-to-throat area ratio, \(A_e/A_t\) & 1.17617\\
+Estimated throat diameter & \SI{18.4415}{\milli\metre}\\
+Reynolds number based on \(D\) & \(1.0794\times10^6\)\\
+Mass flow per jet & \SI{0.231848}{\kilogram\per\second}\\
+Ideal momentum thrust per jet & \SI{100.271}{\newton}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Proposed centre-to-centre spacing matrix}
+\label{tab:spacing}
+\begin{tabular}{ccc}
+\toprule
+Case & \(S/D\) & Centre spacing\\
+\midrule
+\texttt{twin-S2} & 2 & \SI{40}{\milli\metre}\\
+\texttt{twin-S3} & 3 & \SI{60}{\milli\metre}\\
+\texttt{twin-S4} & 4 & \SI{80}{\milli\metre}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These calculations provide consistent inlet-design checks for the
+proposed cases. They do not predict shock-cell locations, mixing,
+turbulence statistics, or the jet-merging location. Actual simulated exit
+conditions may differ because the CFD nozzle contains viscous and
+turbulent flow.
+
+\section{CFD pilot status}
+One \(S/D=2\) startup pilot was run with the starter case. The recorded
+mesh had 171,569 tetrahedral cells; the run reached \(t=\SI{0.2}{ms}\) and
+took approximately 568 seconds on one process. Field export completed,
+but the mesh quality check failed and the duration is too short to
+establish a statistically developed flow. Therefore the successful
+execution and export only demonstrate that the solver path can start and
+write fields; they do not establish numerical accuracy or physical
+validity.
+
+\resultfigure{mach-contour.png}{Mach-number contour on the twin-jet center plane; insert only a verified production result.}{fig:mach}
+\resultfigure{pressure-contour.png}{Static-pressure contour on the twin-jet center plane; use common limits across spacing cases.}{fig:pressure}
+\resultfigure{velocity-contour.png}{Velocity contour on the twin-jet center plane; state whether velocity magnitude or axial velocity is plotted.}{fig:velocity}
+\resultfigure{tke-contour.png}{Turbulent kinetic energy contour; identify averaging interval and units.}{fig:tke}
+
+\section{Discussion and unresolved comparisons}
+The design matrix is ready for a controlled spacing study, but the
+available numerical evidence is not sufficient to compare the three
+spacings. No claims are made here about which spacing produces earlier
+merging, stronger shock interaction, greater mixing, or a particular
+pressure or velocity trend. Such conclusions require mesh-valid,
+adequately sampled CFD results and an explicit comparison protocol.
+
+When results become available, report contour fields together with
+quantitative profiles. Include mesh cell counts and quality checks,
+residual and mass-balance history, time-averaging interval, contour scales,
+and uncertainty or sensitivity information. The ideal nozzle table
+should remain identified as a calculation and not be used as evidence for
+flow-field behavior.
+
+\chapter{Conclusions and Future Work}
+\section{Conclusions}
+The project defines a provisional three-dimensional twin-round-jet study
+at a design exit Mach number of 1.5 and spacings \(S/D=2,3,4\). Ideal
+isentropic calculations provide reproducible preliminary nozzle
+quantities, including an estimated exit velocity of
+\SI{432.487}{\metre\per\second} and mass flow of
+\SI{0.231848}{\kilogram\per\second} per jet. These are analytical
+estimates under stated assumptions.
+
+An \(S/D=2\) OpenFOAM startup pilot executed, but the mesh did not pass
+quality checks and the simulated time was only \SI{0.2}{\milli\second}.
+No validated flow-field results are available from the project record.
+Consequently, the effect of spacing on shock structures, pressure,
+velocity, turbulent kinetic energy, and jet merging remains undetermined.
+
+\section{Future work}
+\begin{enumerate}
+  \item review the provisional operating point, contour dimensions, domain
+        extent, and turbulence assumptions with the project guide;
+  \item improve the mesh until quality checks pass and verify wall/shear
+        layer resolution for the selected turbulence model;
+  \item complete single-nozzle verification, mesh-independence, and
+        comparison against relevant experimental or numerical data;
+  \item run all three twin-jet spacings with consistent meshes, boundary
+        conditions, numerical settings, and sufficiently long sampling;
+  \item predefine the merging/mixing metric and extract matching
+        time-averaged profiles; and
+  \item replace the pending figure panels with labeled, reproducible
+        ParaView exports and update the conclusions only after reviewing
+        the validated results.
+\end{enumerate}
+
+\renewcommand{\bibname}{References}
+\bibliographystyle{agsm}
+\bibliography{references}
+
+\appendix
+\chapter{Reproducibility and calculation files}
+The ideal baseline and spacing matrix can be regenerated from the
+repository root using:
+\begin{verbatim}
+python3 scripts/ideal_nozzle.py --mach 1.5 --exit-diameter-mm 20
+python3 scripts/ideal_nozzle.py --csv results/ideal-baseline-spacing.csv
+python3 -m unittest discover -s tests
+\end{verbatim}
+
+The OpenFOAM starter case is in \texttt{cases/twin-jet/}. Its run script
+accepts one spacing ratio at a time:
+\begin{verbatim}
+./cases/twin-jet/Allrun 2
+./cases/twin-jet/Allrun 3
+./cases/twin-jet/Allrun 4
+\end{verbatim}
+Generated case outputs are not committed by default. Review the case
+README and the pilot record before interpreting any run.
+
+\chapter{List of Publications}
+No publication arising from this undergraduate project is recorded at the
+time this report was prepared.
+
+\end{document}

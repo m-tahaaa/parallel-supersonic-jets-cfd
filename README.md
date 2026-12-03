@@ -54,6 +54,7 @@ The one-time S/D = 2 startup run and its limitations are recorded in [`docs/cfd-
 - `docs/run-log-template.csv` — reproducibility record for each run.
 - `cases/README.md` — case index.
 - `cases/twin-jet/` — Gmsh geometry, v1912 dictionaries, and one-spacing-at-a-time run script.
+- `report/` — LaTeX thesis draft, bibliography, and compile instructions. The draft separates analytical calculations from the unvalidated CFD pilot and has placeholders for verified contour figures.
 - `results/ideal-baseline-spacing.csv` — calculated inputs and bulk quantities for S/D = 2, 3, and 4.
 - `scripts/ideal_nozzle.py` — standard-library calculator for ideal isentropic nozzle estimates.
 - `tests/test_ideal_nozzle.py` — focused tests for the calculator.
